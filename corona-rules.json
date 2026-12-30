@@ -1,0 +1,11 @@
+{
+  "version": "2026-12-30",
+  "rules": [
+    {
+      "id": "PASSHASH_WEBSHELL",
+      "title": "Password-protected webshell (PASSHASH family)",
+      "severity": "high",
+      "regex": "/\\$GLOBALS\\s*\\[\\s*['\"]PASSHASH['\"]\\s*\\]/i"
+    }
+  ]
+}
