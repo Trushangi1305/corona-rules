@@ -1,11 +1,53 @@
 {
-  "version": "2026-12-30",
+  "version": "2026-12-30b",
   "rules": [
     {
       "id": "PASSHASH_WEBSHELL",
       "title": "Password-protected webshell (PASSHASH family)",
       "severity": "high",
-      "regex": "/\\$GLOBALS\\s*\\[\\s*['\"]PASSHASH['\"]\\s*\\]/i"
+      "regex": "/\\$GLOBALS\\s*\\[\\s*['\\\"]PASSHASH['\\\"]\\s*\\]/i"
+    },
+    {
+      "id": "HEX_GLOBALS_ACCESS",
+      "title": "Hidden superglobal access written in hex escapes",
+      "severity": "high",
+      "regex": "/\\$\\{\\s*\"(?:[^\"\\\\]|\\\\x[0-9a-f]{2}){0,80}\\\\x[0-9a-f]{2}(?:[^\"\\\\]|\\\\x[0-9a-f]{2}){0,80}\"\\s*\\}\\s*\\[/i"
+    },
+    {
+      "id": "EXPLODE_SWAP_EVAL",
+      "title": "Decoder key built by swapping explode() parts, used before eval",
+      "severity": "high",
+      "regex": "/\\$(\\w+)\\s*=\\s*explode\\(\\s*[\\\"']\\.[\\\"']\\s*,\\s*\\$\\1\\s*\\)\\s*;\\s*\\$\\1\\s*=\\s*\\$\\1\\[1\\]\\s*\\.\\s*\\$\\1\\[0\\]/"
+    },
+    {
+      "id": "EVAL_LONG_ENCODED",
+      "title": "eval() of a very long encoded text",
+      "severity": "high",
+      "regex": "/\\beval\\s*\\(\\s*[^;]{0,80}?[\\\"'][A-Za-z0-9+\\/=]{200,}[\\\"']/"
+    },
+    {
+      "id": "TOUCH_TIMESTOMP",
+      "title": "File sets its own modified date to hide itself",
+      "severity": "high",
+      "regex": "/@?touch\\s*\\(\\s*__FILE__\\s*,\\s*mktime\\s*\\(/i"
+    },
+    {
+      "id": "CHAR_INDEX_ASSEMBLY",
+      "title": "Function names built letter by letter from a scrambled string",
+      "severity": "medium",
+      "regex": "/(?:\\$\\w+\\[\\d{1,2}\\]\\s*\\.\\s*){12,}/"
+    },
+    {
+      "id": "B64_CHUNKS",
+      "title": "Code split into many short encoded pieces",
+      "severity": "medium",
+      "regex": "/(?:\\$\\w+\\s*=\\s*['\\\"][A-Za-z0-9+\\/=]{16,60}['\\\"]\\s*;\\s*){5,}/"
+    },
+    {
+      "id": "HEX_FUNCNAMES",
+      "title": "Dangerous function names stored as hex text",
+      "severity": "medium",
+      "regex": "/['\\\"](?:7068705f756e616d65|70687076657273696f6e|66696c655f6765745f636f6e74656e7473|7368656c6c5f65786563|73797374656d)['\\\"]/i"
     }
   ]
 }
